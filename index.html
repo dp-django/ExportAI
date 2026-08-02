@@ -379,52 +379,6 @@
   .plan-price .amt { font-family: var(--font-display); font-size: 42px; font-weight: 700; letter-spacing: -0.01em; }
   .plan-price .per { color: var(--text-faint); font-size: 14px; }
 
-  /* -- lifetime sale card -- */
-  .plan.sale {
-    border-color: var(--accent);
-    box-shadow: var(--shadow);
-    animation: sale-glow 2.6s ease-in-out infinite;
-  }
-  @keyframes sale-glow {
-    0%, 100% { box-shadow: var(--shadow), 0 0 0 0 color-mix(in srgb, var(--accent) 35%, transparent); }
-    50% { box-shadow: var(--shadow), 0 0 0 6px color-mix(in srgb, var(--accent) 12%, transparent); }
-  }
-  .sale-badge {
-    background: linear-gradient(100deg, var(--accent-strong), var(--accent), var(--accent-strong));
-    background-size: 220% 100%;
-    animation: sale-shimmer 2.8s linear infinite;
-  }
-  @keyframes sale-shimmer {
-    0% { background-position: 0% 0; }
-    100% { background-position: 220% 0; }
-  }
-  .sale-price .was {
-    font-family: var(--font-mono); font-size: 18px; color: var(--text-faint);
-    text-decoration: line-through; text-decoration-color: var(--text-faint);
-    margin-right: 2px;
-  }
-  .sale-timer {
-    display: flex; align-items: center; justify-content: space-between;
-    font-family: var(--font-mono); font-size: 11.5px; color: var(--text-faint);
-    text-transform: uppercase; letter-spacing: 0.04em;
-    background: var(--accent-tint); border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 8px 12px; margin-bottom: 20px;
-  }
-  .timer-clock { font-size: 13px; font-weight: 700; color: var(--accent-strong); font-variant-numeric: tabular-nums; letter-spacing: 0; }
-  .sale-cta {
-    animation: sale-pulse 2.2s ease-in-out infinite;
-  }
-  @keyframes sale-pulse {
-    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
-    50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 0%, transparent); }
-  }
-  .sale-note {
-    text-align: center; font-size: 11.5px; color: var(--text-faint); margin-top: 12px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .plan.sale, .sale-badge, .sale-cta { animation: none; }
-  }
   .plan-sub { font-size: 13.5px; color: var(--text-dim); margin-bottom: 22px; }
 
   .plan-limits {
@@ -722,7 +676,7 @@
     <div class="section-head">
       <span class="eyebrow">Pricing</span>
       <h2>One plan for every stage of scale — billed monthly, cancel anytime.</h2>
-      <p>Plans are named for how much data moves through them: a <strong>Row</strong> plan for a single feature, up to a full <strong>Workbook</strong> of export traffic across your product. <strong>Sheet</strong> is on a limited-time lifetime offer — pay once instead of monthly.</p>
+      <p>Plans are named for how much data moves through them: a <strong>Row</strong> plan for a single feature, up to a full <strong>Workbook</strong> of export traffic across your product. <strong>Sheet</strong> is a one-time lifetime purchase instead of a monthly subscription.</p>
     </div>
     <div class="billing-note"><i class="pip"></i> Prices in USD · billed monthly · overage billed per 1,000 exports</div>
 
@@ -747,19 +701,14 @@
         <a href="#" class="btn btn-ghost btn-block" data-sales-cta>Start with Row</a>
       </div>
 
-      <div class="plan featured sale">
-        <div class="plan-badge sale-badge">75% off · lifetime</div>
+      <div class="plan featured">
+        <div class="plan-badge">Most integrated</div>
         <div class="plan-name">Sheet — Lifetime</div>
-        <div class="plan-price sale-price">
-          <span class="was">$396</span>
-          <span class="amt">$99</span>
+        <div class="plan-price">
+          <span class="amt">$396</span>
           <span class="per">one-time</span>
         </div>
         <div class="plan-sub">Pay once. Export unlimited, forever — no monthly bill, ever again.</div>
-        <div class="sale-timer">
-          <span>Deal ends in</span>
-          <span class="timer-clock" id="saleTimer">47:59:59</span>
-        </div>
         <div class="plan-limits">
           <div class="limit-item"><span class="lv">∞</span><span class="lk">exports / hour</span></div>
           <div class="limit-item"><span class="lv">∞</span><span class="lk">exports / day</span></div>
@@ -776,8 +725,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5 11-11"/></svg> Free access to every future feature</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5 11-11"/></svg> Priority lifetime support</li>
         </ul>
-        <a href="#" class="btn btn-primary btn-block sale-cta" data-sales-cta>Claim lifetime deal — $99</a>
-        <div class="sale-note">One-time payment · no subscription · 30-day money-back guarantee</div>
+        <a href="#" class="btn btn-primary btn-block" data-sales-cta>Get lifetime access — $396</a>
       </div>
 
       <div class="plan">
@@ -834,7 +782,7 @@
             <td>Unlimited</td>
             <td>Unlimited</td>
             <td>Unlimited (streamed)</td>
-            <td>None — $99 once</td>
+            <td>None — $396 once</td>
           </tr>
           <tr>
             <td class="plan-col">Workbook</td>
@@ -1028,28 +976,6 @@
     resize();
     window.addEventListener('resize', resize);
     draw(0);
-  })();
-
-  (function () {
-    var el = document.getElementById('saleTimer');
-    if (!el) return;
-    var KEY = 'exportai_sale_deadline';
-    var WINDOW_MS = 48 * 60 * 60 * 1000;
-    var deadline = Number(localStorage.getItem(KEY));
-    if (!deadline || deadline < Date.now()) {
-      deadline = Date.now() + WINDOW_MS;
-      localStorage.setItem(KEY, String(deadline));
-    }
-    function pad(n) { return String(n).padStart(2, '0'); }
-    function tick() {
-      var remaining = Math.max(0, deadline - Date.now());
-      var h = Math.floor(remaining / 3600000);
-      var m = Math.floor((remaining % 3600000) / 60000);
-      var s = Math.floor((remaining % 60000) / 1000);
-      el.textContent = pad(h) + ':' + pad(m) + ':' + pad(s);
-    }
-    tick();
-    setInterval(tick, 1000);
   })();
 
   (function () {
